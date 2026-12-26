@@ -34,7 +34,10 @@ export function NetworkForm({ initial, onGenerate, onReset }: Props) {
       {errors.ssid && <small id="ssid-error" role="alert">{errors.ssid}</small>}
       <label htmlFor="security">Security type</label>
       <div className="field"><LockKeyhole /><select id="security" value={values.security} onChange={e => update('security', e.target.value as Security)}>
-        <option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open network</option>
+        <option value="WPA">WPA / WPA2</option>
+        <option value="WPA2/WPA3">WPA2 / WPA3 Personal</option>
+        <option value="WEP">WEP</option>
+        <option value="nopass">Open network</option>
       </select><ChevronDown className="trailing" /></div>
       {values.security !== 'nopass' && <><label htmlFor="password">WiFi password</label>
         <div className="field"><KeyRound /><input id="password" autoComplete="off" type={visible ? 'text' : 'password'} placeholder="Enter WiFi password" value={values.password} onChange={e => update('password', e.target.value)} aria-invalid={!!errors.password} aria-describedby={errors.password ? 'password-error' : undefined} />

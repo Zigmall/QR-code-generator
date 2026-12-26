@@ -8,6 +8,12 @@ test('encodes a WPA network', () => {
   assert.equal(wifiPayload(network), 'WIFI:T:WPA;S:NetworkName;P:Password;H:false;;')
 })
 
+test('encodes WPA2/WPA3 Personal transition mode and requires a password', () => {
+  const mixed: Network = { ...network, security: 'WPA2/WPA3' }
+  assert.equal(wifiPayload(mixed), 'WIFI:T:WPA;S:NetworkName;P:Password;H:false;;')
+  assert.ok(validate({ ...mixed, password: '' }).password)
+})
+
 test('escapes reserved characters in both fields and preserves Unicode', () => {
   const value = 'Łódź\\;,:"'
   const encoded = 'Łódź\\\\\\;\\,\\:\\"'

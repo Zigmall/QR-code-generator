@@ -1,4 +1,4 @@
-export type Security = 'WPA' | 'WEP' | 'nopass'
+export type Security = 'WPA' | 'WPA2/WPA3' | 'WEP' | 'nopass'
 export interface Network {
   ssid: string
   password: string
@@ -28,6 +28,7 @@ function escapeField(value: string) {
 }
 
 export function wifiPayload(network: Network) {
+  const type = network.security === 'WPA2/WPA3' ? 'WPA' : network.security
   const password = network.security === 'nopass' ? '' : 'P:' + escapeField(network.password) + ';'
-  return 'WIFI:T:' + network.security + ';S:' + escapeField(network.ssid) + ';' + password + 'H:' + network.hidden + ';;'
+  return 'WIFI:T:' + type + ';S:' + escapeField(network.ssid) + ';' + password + 'H:' + network.hidden + ';;'
 }
