@@ -1,4 +1,4 @@
-# Signal Studio — WiFi QR Generator
+# Yarpen Studio — WiFi QR Generator
 
 A client-side React application for creating WiFi access cards. The English-language interface supports light and dark themes, keyboard navigation and a single-column mobile layout.
 

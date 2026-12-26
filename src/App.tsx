@@ -21,7 +21,7 @@ export default function App() {
     setResetCount(n => n + 1); setNetwork(null); setOptions(defaults); setSample(false); setMessage('Form and card reset.')
   }
   return <>
-    <header><div className="bar"><div className="brand"><span className="brand-icon"><Wifi /></span>Signal Studio</div>
+    <header><div className="bar"><div className="brand"><span className="brand-icon"><Wifi /></span>Yarpen Studio</div>
       <button className="theme" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>{dark ? <Sun /> : <Moon />}</button></div></header>
     <main>
       <div className="intro"><h1>WiFi QR Generator<span>.</span></h1><p>Create a scannable WiFi card and share your connection in seconds.</p></div>
@@ -32,6 +32,6 @@ export default function App() {
       <div className="notice"><ShieldCheck /><div><strong>Private by design</strong><p>Your network details never leave this device. The QR code contains your WiFi credentials, so share it with care.</p></div></div>
       <p className="sr-only" role="status">{message}</p>
     </main>
-    <footer><span><Wifi />Signal Studio</span><span><LockKeyhole />Processed on your device</span></footer>
+    <footer><span><Wifi />Yarpen Studio</span><span><LockKeyhole />Processed on your device</span></footer>
   </>
 }
