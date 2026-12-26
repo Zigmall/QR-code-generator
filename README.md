@@ -4,7 +4,9 @@ A client-side React application for creating WiFi access cards. The English-lang
 
 ## Local development
 
-Install Node.js 24 LTS and npm. From the project root, run:
+Use Node.js 24 LTS. If you use nvm, run `nvm use` from the project root in each new terminal. If Node 24 is missing, run `nvm install` to install and activate the version in `.nvmrc`.
+
+With Node 24 active, install the dependencies and start Vite:
 
 ```sh
 npm ci
