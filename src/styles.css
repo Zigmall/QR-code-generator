@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bg: #f6f8f6; --panel: #fff; --ink: #172f29; --muted: #596c63;
+  --border: #dce4de; --soft: #edf5ef; --accent: #096b51; --input: #fcfdfc;
+  background: var(--bg); color: var(--ink); color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #111d19; --panel: #192923; --ink: #e7f2eb; --muted: #adbbb3;
+  --border: #374c41; --soft: #263c31; --accent: #8ad5ae; --input: #16241e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { margin: 0; min-width: 280px }
+button, select, summary, input[type="checkbox"] { cursor: pointer }
+button, input, select { font: inherit }
+button, .field, .custom-fields input:not([type="checkbox"]), .custom-fields select {
+  border: 1px solid var(--border); border-radius: 9px; background: var(--panel); color: var(--ink);
+}
+button { display: inline-flex; gap: 9px; justify-content: center; align-items: center; padding: 10px 16px; font-size: 14px; font-weight: 600; transition: background .16s, transform .16s }
+button:enabled:hover { background: var(--soft) }
+button:active { transform: translateY(1px) }
+button:disabled { opacity: .48; cursor: default }
+:focus-visible { outline: 3px solid #309c80; outline-offset: 3px }
+svg { flex-shrink: 0 }
+button svg, .export-label svg, .ticket-foot svg { width: 17px; height: 17px }
+header { background: var(--panel); border-bottom: 1px solid var(--border) }
+.bar, main, footer { width: min(1120px, calc(100% - 80px)); margin-inline: auto }
+.bar { height: 68px; display: flex; align-items: center; justify-content: space-between }
+.brand, .brand-icon, .icon-tile, .access, h2, .preview-heading, summary, .status, .export-label, .notice, footer, footer span, .ticket-foot { display: flex; align-items: center }
+.brand { gap: 11px; font-size: 21px; font-weight: 730; letter-spacing: -.9px }
+.brand-icon { width: 35px; height: 35px; justify-content: center; background: #106e52; border-radius: 10px; color: white }
+.theme { width: 37px; height: 37px; padding: 0 }
+.intro { padding: 41px 0 29px }
+h1 { margin: 0; font-size: clamp(35px, 4vw, 52px); line-height: 1.12; font-weight: 720; letter-spacing: -.055em }
+h1 span { color: #479974 }
+.intro p { margin: 10px 0 0; color: var(--muted); font-size: 16px }
+.workspace { display: grid; grid-template-columns: 1fr 1.08fr; align-items: start; gap: 24px }
+.controls { display: grid; gap: 16px }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 17px; box-shadow: 0 2px 6px #143d2810; min-width: 0 }
+.settings, .preview { padding: 23px 26px 25px }
+h2, summary { gap: 12px; font-size: 20px; letter-spacing: -.7px; font-weight: 650; margin: 0 }
+.icon-tile { width: 35px; height: 35px; border-radius: 10px; background: var(--soft); color: var(--accent); justify-content: center }
+.icon-tile svg { width: 19px; height: 19px }
+form { margin-top: 21px }
+label { display: block; font-size: 14px; font-weight: 610; margin: 16px 0 6px }
+label span { color: var(--muted); font-weight: 450 }
+.field { display: flex; align-items: center; position: relative; background: var(--input); padding-left: 13px; gap: 10px }
+.field:focus-within { outline: 2px solid var(--accent); outline-offset: 1px }
+.field > svg, .eye svg { width: 17px; height: 17px; color: var(--muted) }
+.field input, .field select { width: 100%; min-width: 0; height: 43px; outline: none; font-size: 14px; background: transparent; padding-right: 12px; color: var(--ink) }
+.field select { appearance: none; padding-right: 38px }
+select option { background: var(--panel) }
+.trailing { position: absolute; right: 12px; pointer-events: none }
+.eye { margin-right: 3px; border: 0; background: transparent; padding: 10px }
+.check { display: flex; align-items: center; gap: 9px; font-weight: 500; cursor: pointer }
+.check input { width: 16px; height: 16px; accent-color: #116c50 }
+.form-actions { display: flex; gap: 10px; border-top: 1px solid var(--border); padding-top: 19px; margin-top: 21px }
+.primary { flex: 1; background: #116b50; border-color: #116b50; color: white }
+.primary:enabled:hover { background: #09543e }
+summary { padding: 19px 25px; list-style: none; font-size: 17px }
+summary::-webkit-details-marker { display: none }
+.arrow { width: 17px; margin-left: auto; transition: transform .18s }
+details[open] .arrow { transform: rotate(180deg) }
+.custom-fields { padding: 0 26px 20px }
+.custom-fields label:first-child { margin-top: 0 }
+.custom-fields input:not([type="checkbox"]), .custom-fields select { width: 100%; margin-top: 6px; padding: 10px; font-weight: 400 }
+.preview-heading { justify-content: space-between; gap: 8px }
+.status { gap: 6px; padding: 3px 9px; border: 1px solid var(--border); color: var(--muted); background: var(--input); border-radius: 20px; font-size: 11px; font-weight: 600 }
+.status i { width: 6px; height: 6px; border-radius: 50%; background: #59997d }
+.stage { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; min-height: 348px; padding: 25px 20px; margin-top: 18px; border-radius: 11px; background: linear-gradient(115deg,#c8e3d3,#dfebe0 54%,#b5dac8) }
+.waves { position: absolute; z-index: -1; width: 580px; height: 580px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 13px, #3c86642c 13.5px 14.5px, transparent 15px 20px); pointer-events: none }
+.waves.top { top: -417px; left: -251px }
+.waves.bottom { right: -345px; bottom: -337px }
+.ticket { width: min(258px,100%); background: #fff; color: #173a30; border-radius: 13px; box-shadow: 0 9px 18px -5px #254d3638; text-align: center; overflow-wrap: anywhere }
+.ticket-body { padding: 19px 10px 7px }
+.access { gap: 7px; justify-content: center; color: #37765d; font: 650 10px/1.5 ui-monospace, monospace; letter-spacing: 1.7px }
+.ticket h3 { font-size: 27px; font-weight: 700; line-height: 1.18; letter-spacing: -1.3px; margin: 7px 0 0 }
+.ticket-body > svg { display: block; margin: 1px auto 0; max-width: 100%; height: auto }
+.ticket-foot { position: relative; justify-content: center; gap: 7px; padding: 12px 16px; border-top: 1.5px dashed #c7d7cc; color: #4a6557; font-size: 12px; font-weight: 550 }
+.ticket-foot:before,.ticket-foot:after { content: ''; position: absolute; width: 13px; height: 13px; top: -7px; border-radius: 50%; background: #d5e7d9 }
+.ticket-foot:before { left: -7px }.ticket-foot:after { right: -7px }
+.credentials { margin: 4px; font-size: 12px; white-space: pre-wrap }
+.empty { text-align: center; color: #234b39; font-size: 14px }.empty svg { margin: 0 auto 8px }
+.export-label { gap: 8px; margin: 17px 0 8px; font-size: 13px; font-weight: 650 }
+.export-label svg { width: 15px }
+.exports { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px }
+.exports button { padding: 8px; font-size: 13px }
+.notice { align-items: flex-start; margin: 20px 0 30px; padding: 16px 21px; gap: 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--soft) }
+.notice > svg { width: 20px; height: 20px; color: var(--accent); margin-top: 2px }
+.notice strong { font-size: 14px }.notice p { margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5 }
+footer { justify-content: space-between; border-top: 1px solid var(--border); padding: 18px 0 26px; font-size: 12px; color: var(--muted) }
+footer span { gap: 7px } footer svg { width: 14px }
+small { color: #b53838; display: block; margin-top: 5px }
+[data-theme=dark] small { color: #ffaba8 }
+@media(max-width: 800px) {
+  .bar,main,footer { width: min(600px,calc(100% - 36px)) }
+  .workspace { grid-template-columns: 1fr; gap: 16px }
+  .intro { padding: 29px 0 23px }
+}
+@media(max-width: 420px) {
+  .settings,.preview { padding: 19px 16px }
+  .intro p { font-size: 14px }
+  .form-actions button { padding-inline: 9px }
+  .notice { padding: 14px }
+}
+@media(prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important } }
+@page { margin: 16mm }
+@media print {
+  :root, body { background: white; color-scheme: light }
+  header,footer,.intro,.controls,.notice,.preview-heading,.export-label,.exports,.waves,.sr-only,.empty,.preview small { display: none !important }
+  main,.workspace,.preview,.stage { display: block; margin: 0; padding: 0; width: 100%; min-height: 0; border: 0; box-shadow: none; background: white; overflow: visible }
+  .ticket { margin: 0 auto; border: 1px solid #acbdb1; box-shadow: none; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  .ticket-foot:before,.ticket-foot:after { display: none }
+}

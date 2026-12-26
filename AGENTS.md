@@ -2,20 +2,20 @@
 
 ## Project Structure
 
-This workspace currently contains only this guide. When adding the first implementation, document the application entry point and the locations of source code, tests, and static assets in this section. Keep QR encoding separate from presentation and export code so you can test the encoded content without running the interface.
+Start at `src/main.tsx`, which mounts the React application. `src/App.tsx` manages the generated network and card options. Keep form controls, customization and preview rendering in `src/components/`. Keep payload encoding and image export in `src/lib/`. Global layout, themes and print rules live in `src/styles.css`. The app uses Lucide icons and generates its QR assets at runtime.
 
-## Build, Test, and Development
+## Development Commands
 
-When you add the build tooling, record the exact commands to install dependencies, run the app locally, build a release, and run tests. List the required runtime version and verify each command from a clean checkout. Use the scripts and package manager declared by the project once they are available.
+Use Node.js 24 LTS and npm. Run `npm ci` to install the locked dependencies and `npm run dev` to start Vite. Run `npm test` for the network payload tests and `npm run lint` for ESLint. Use `npm run build` to type-check and create the static site in `dist/`. Inspect that build locally with `npm run preview`.
 
-## Coding Style and Naming
+## Coding Style
 
-Match the indentation and naming conventions in neighboring files. When introducing a language, use its standard formatter and document how to run it. Name files and functions for what they do, such as `encodeQr` or `downloadPng`, using the casing conventions of the chosen language.
+Use TypeScript, two-space indentation, PascalCase component names and camelCase functions. Share network types from `src/lib/wifi.ts`. Preserve the separation between editable form values and the last generated card. Keep credentials in memory and use synthetic credentials for fixtures and screenshots.
 
 ## Testing
 
-For changes to QR generation, verify that a scanner decodes the generated image to the exact input. Include a plain-text case and a Unicode case. If the change affects export, scan the saved image as well as the preview. Exercise empty or oversized input according to the app’s expected behavior. Once a test runner is introduced, document the test file naming pattern and any coverage thresholds it enforces.
+Place tests in `tests/*.test.ts` and use the built-in Node.js test runner. Check reserved characters, Unicode byte lengths and open networks when changing encoding. For export changes, decode the saved image and compare it with the expected WiFi payload. Check print preview for interface elements outside the card.
 
 ## Commits and Pull Requests
 
-Use short, imperative commit subjects such as `Add PNG export`. This is a starting convention because Git history is unavailable in this workspace. In pull requests, summarize the change, list the checks you ran, and link any related issue. Include screenshots for visible interface changes and use sample data in screenshots and test fixtures.
+Use short imperative subjects such as `Add PNG export`. Describe the change and verification steps in the pull request, link any related issue, and attach screenshots for visible changes.
